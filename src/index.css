@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Grape Soda tidak tersedia di Google Fonts, jadi dimuat dari file lokal.
+   Taruh file font di public/fonts/GrapeSoda.woff2 (atau .ttf). */
+@font-face {
+  font-family: 'Grape Soda';
+  src: url('/fonts/GrapeSoda.woff2') format('woff2'),
+       url('/fonts/GrapeSoda.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: 'Grape Soda', 'Space Grotesk', sans-serif;
+  --color-bg-main: #f4f4f0;
+  --color-text-main: #111111;
+  --color-accent: #000000;
+  --color-nav-bg: rgba(17, 17, 17, 0.95);
+  --color-nav-text: #ffffff;
+  --color-card-bg: #e8e8e4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-main);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  .huge-text {
+    font-size: clamp(6rem, 20vw, 15rem);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 0.05);
+  }
+  .portrait-container {
+    background-color: var(--color-accent);
+    transform: rotate(2deg);
+  }
+  .no-underline {
+    text-decoration: none;
+  }
+}
